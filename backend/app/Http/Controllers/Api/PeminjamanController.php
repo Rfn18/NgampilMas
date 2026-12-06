@@ -30,7 +30,7 @@ class PeminjamanController extends Controller
         $peminjaman = Peminjaman::with(['peminjam', 'detail.alat'])
                     ->when($request->user()->isPeminjam(),
                         fn ($q) => $q->where('peminjam_id', $request->user()->id))
-                    ->when($request->status, fn ($q, $s) => $q->where('status', '$s'))
+                    ->when($request->status, fn ($q, $s) => $q->where('status', $s))
                     ->when($request->boolean('terlambat'), fn ($q) => $q->terlambat())
                     ->when($request->q, fn ($q, $kw) => $q->where(fn ($w) => $w
                         ->where('kode', 'like', "%{$kw}%")
