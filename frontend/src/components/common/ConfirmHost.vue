@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { TriangleAlert, CircleHelp } from 'lucide-vue-next'
 import { useConfirm } from '@/composables/useConfirm'
 import {
   AlertDialog,
@@ -16,20 +17,46 @@ const { state, handleConfirm, handleCancel } = useConfirm()
 
 <template>
   <AlertDialog :open="state?.isOpen ?? false" @update:open="(open) => !open && handleCancel()">
-    <AlertDialogContent v-if="state">
-      <AlertDialogHeader>
-        <AlertDialogTitle>{{ state.options.title }}</AlertDialogTitle>
-        <AlertDialogDescription v-if="state.options.description">
-          {{ state.options.description }}
-        </AlertDialogDescription>
+    <AlertDialogContent v-if="state" class="gap-0 overflow-hidden rounded-2xl p-0 sm:max-w-md">
+      <AlertDialogHeader class="flex-row items-start gap-4 space-y-0 px-6 pb-5 pt-6 text-left sm:text-left">
+        <div
+          class="flex size-10 shrink-0 items-center justify-center rounded-full border"
+          :class="
+            state.options.destructive
+              ? 'border-destructive/20 bg-destructive/10 text-destructive'
+              : 'border-border bg-muted/60 text-muted-foreground'
+          "
+          aria-hidden="true"
+        >
+          <TriangleAlert v-if="state.options.destructive" class="size-5" />
+          <CircleHelp v-else class="size-5" />
+        </div>
+
+        <div class="min-w-0 flex-1 space-y-1.5">
+          <AlertDialogTitle class="text-lg font-semibold leading-snug tracking-tight">
+            {{ state.options.title }}
+          </AlertDialogTitle>
+          <AlertDialogDescription
+            v-if="state.options.description"
+            class="text-sm leading-relaxed text-muted-foreground text-pretty"
+          >
+            {{ state.options.description }}
+          </AlertDialogDescription>
+        </div>
       </AlertDialogHeader>
-      <AlertDialogFooter>
-        <AlertDialogCancel @click="handleCancel">
+
+      <AlertDialogFooter class="gap-2 border-t border-border bg-muted/40 px-6 py-4 sm:gap-2">
+        <AlertDialogCancel class="mt-0 h-10 rounded-lg" @click="handleCancel">
           {{ state.options.cancelText }}
         </AlertDialogCancel>
         <AlertDialogAction
+          class="h-10 min-w-24 rounded-lg font-medium"
+          :class="
+            state.options.destructive
+              ? 'bg-destructive text-destructive-foreground hover:bg-destructive/90 focus-visible:ring-destructive'
+              : ''
+          "
           @click="handleConfirm"
-          :class="state.options.destructive ? 'bg-destructive text-destructive-foreground hover:bg-destructive/90' : ''"
         >
           {{ state.options.confirmText }}
         </AlertDialogAction>

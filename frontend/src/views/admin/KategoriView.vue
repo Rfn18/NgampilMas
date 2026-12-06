@@ -154,9 +154,7 @@ async function handleDelete(item: Kategori) {
     <!-- [POLA] ganti header -->
     <header class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
       <div class="space-y-2">
-        <p class="text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
-          Master data
-        </p>
+
         <h1 class="text-3xl font-semibold leading-none tracking-tight text-foreground text-balance">
           Kategori
         </h1>
@@ -174,7 +172,7 @@ async function handleDelete(item: Kategori) {
     </header>
 
     <div class="space-y-3">
-      <FilterBar v-model:q="filters.q" @reset=" Filters" />
+      <FilterBar v-model:q="filters.q" @reset="resetFilters" />
 
       <!-- [POLA] sesuaikan cell template dengan kolom -->
       <section
@@ -259,13 +257,22 @@ async function handleDelete(item: Kategori) {
       </section>
     </div>
 
-    <!-- [POLA] ganti field form -->
+   <!-- [POLA] ganti field form -->
     <Dialog :open="dialogOpen" @update:open="(open) => !open && !saving && closeDialog()">
-      <DialogContent class="gap-0 overflow-hidden rounded-2xl p-0 sm:max-w-md">
-        <form novalidate @submit.prevent="handleSave">
-          <DialogHeader class="space-y-1.5 px-6 pb-4 pt-6 text-left">
-            <DialogTitle class="text-xl font-semibold tracking-tight">{{ dialogTitle }}</DialogTitle>
-            <DialogDescription class="text-sm leading-relaxed text-muted-foreground">
+      <DialogContent
+        class="w-[calc(100vw-2rem)] max-w-md gap-0 overflow-hidden rounded-2xl p-0 sm:w-full"
+      >
+        <form
+          novalidate
+          class="flex max-h-[calc(100dvh-2rem)] flex-col"
+          @submit.prevent="handleSave"
+        >
+          <!-- pr-14 menyisakan ruang untuk tombol tutup (X) bawaan dialog -->
+          <DialogHeader class="shrink-0 space-y-1 px-5 pb-4 pr-14 pt-5 text-left sm:px-6 sm:pt-6">
+            <DialogTitle class="text-lg font-semibold tracking-tight text-balance sm:text-xl">
+              {{ dialogTitle }}
+            </DialogTitle>
+            <DialogDescription class="text-sm leading-relaxed text-muted-foreground text-pretty">
               {{
                 mode === 'create'
                   ? 'Beri nama dan penjelasan singkat agar mudah dikenali.'
@@ -274,18 +281,21 @@ async function handleDelete(item: Kategori) {
             </DialogDescription>
           </DialogHeader>
 
-          <div class="space-y-5 px-6 pb-6 pt-2">
+          <!-- Hanya bagian ini yang scroll; header dan footer tetap terlihat -->
+          <div class="min-h-0 flex-1 space-y-5 overflow-y-auto px-5 pb-6 pt-2 sm:px-6">
             <div class="space-y-2">
               <Label for="nama" class="text-sm font-medium">
                 Nama <span class="text-destructive" aria-hidden="true">*</span>
                 <span class="sr-only">(wajib diisi)</span>
               </Label>
+              <!-- text-base di mobile mencegah iOS Safari zoom otomatis saat fokus -->
               <Input
                 id="nama"
                 v-model="form.nama"
-                class="h-11 rounded-lg"
+                class="h-11 rounded-lg text-base sm:text-sm"
                 placeholder="Contoh: Alat Ukur"
                 autocomplete="off"
+                enterkeyhint="next"
                 required
                 :aria-invalid="!!first('nama')"
                 :aria-describedby="first('nama') ? 'nama-error' : undefined"
@@ -296,14 +306,14 @@ async function handleDelete(item: Kategori) {
             </div>
 
             <div class="space-y-2">
-              <Label for="deskripsi" class="flex items-baseline justify-between text-sm font-medium">
+              <Label for="deskripsi" class="flex items-baseline justify-between gap-2 text-sm font-medium">
                 Deskripsi
                 <span class="text-xs font-normal text-muted-foreground">Opsional</span>
               </Label>
               <Textarea
                 id="deskripsi"
                 v-model="form.deskripsi"
-                class="min-h-24 resize-none rounded-lg leading-relaxed"
+                class="min-h-24 resize-none rounded-lg text-base leading-relaxed sm:text-sm"
                 placeholder="Jelaskan singkat kategori ini"
                 rows="3"
                 :aria-invalid="!!first('deskripsi')"
@@ -315,17 +325,24 @@ async function handleDelete(item: Kategori) {
             </div>
           </div>
 
-          <DialogFooter class="gap-2 border-t border-border bg-muted/40 px-6 py-4 sm:gap-2">
+          <!-- Mobile: tombol penuh lebar, Simpan di atas. Desktop: rata kanan. -->
+          <DialogFooter
+            class="shrink-0 flex-col-reverse gap-2 px-5 pb-7 pt-2 sm:flex-row sm:justify-end sm:gap-2 sm:px-8 sm:pb-6"
+          >
             <Button
               type="button"
               variant="ghost"
-              class="h-10 rounded-lg"
+              class="h-11 w-full rounded-lg sm:h-10 sm:w-auto"
               :disabled="saving"
               @click="closeDialog"
             >
               Batal
             </Button>
-            <Button type="submit" class="h-10 min-w-28 gap-2 rounded-lg font-medium" :disabled="saving">
+            <Button
+              type="submit"
+              class="h-11 w-full gap-2 rounded-lg font-medium sm:h-10 sm:w-auto sm:min-w-28"
+              :disabled="saving"
+            >
               <Loader2 v-if="saving" class="size-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
               {{ saving ? 'Menyimpan…' : 'Simpan' }}
             </Button>

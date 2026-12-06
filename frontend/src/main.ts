@@ -4,6 +4,7 @@ import { createApp } from 'vue'
 import App from './App.vue'
 import router from './router'
 import { setupHttp } from './lib/setupHttp'
+import "vue-sonner/style.css";
 
 setupHttp({
   onUnauthorized: () => {
