@@ -8,11 +8,11 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import PasswordInput from '@/components/common/PasswordInput.vue'
 import { useFormErrors } from '@/composables/useFormErrors'
-// [SESUAIKAN] fungsi API register
-import { register } from '@/api/auth'
+import { useAuthStore } from '@/stores/auth'
 import { getErrorMessage } from '@/lib/http'
 
 const router = useRouter()
+const auth = useAuthStore()
 
 // [SESUAIKAN] field sesuai payload backend
 const form = ref({
@@ -40,9 +40,9 @@ async function handleSubmit() {
   loading.value = true
 
   try {
-    await register(form.value)
-    toast.success('Akun berhasil dibuat. Silakan masuk')
-    router.push('/login')
+    await auth.register(form.value)
+    toast.success('Akun berhasil dibuat. Silakan verifikasi email Anda')
+    router.push('/dashboard')
   } catch (e) {
     if (!setFromError(e)) {
       toast.error(getErrorMessage(e, 'Gagal membuat akun'))

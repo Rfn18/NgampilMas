@@ -9,7 +9,7 @@ const title = computed(() => (route.meta.title as string) ?? '')
 const description = computed(() => (route.meta.description as string) ?? '')
 
 // [SESUAIKAN] nama aplikasi & tagline
-const APP_NAME = 'Inventaris Alat'
+const APP_NAME = 'NgampilMas'
 const TAGLINE = 'Kelola inventaris alat dengan rapi.'
 const TAGLINE_DESC = 'Catat, pantau, dan atur seluruh alat Anda dalam satu tempat yang sederhana.'
 const year = new Date().getFullYear()

@@ -23,7 +23,7 @@ class StoreKategoriRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'nama'      => ['required', 'string', 'max:100', 'unique:kategori,nama'],
+            'nama'      => ['required', 'string', 'max:100', 'unique:kategoris,nama'],
             'deskripsi' => ['nullable', 'string', 'max:500'],
         ];
     }

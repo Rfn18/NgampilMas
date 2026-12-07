@@ -36,6 +36,11 @@ class Alat extends Model
         return $this->belongsTo(Kategori::class, 'kategori_id');
     }
 
+    public function getFotoUrlAttribute()
+    {
+        return $this->foto ? asset('storage/' . $this->foto) : null;
+    }
+
     public function detailPeminjaman(): HasMany {
         return $this->hasMany(DetailPeminjaman::class);
     }

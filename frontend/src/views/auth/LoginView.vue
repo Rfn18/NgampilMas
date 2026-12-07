@@ -8,11 +8,12 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import PasswordInput from '@/components/common/PasswordInput.vue'
 import { useFormErrors } from '@/composables/useFormErrors'
-import { login } from '@/api/auth'
+import { useAuthStore } from '@/stores/auth'
 import { getErrorMessage } from '@/lib/http'
 
 const router = useRouter()
 const route = useRoute()
+const auth = useAuthStore()
 
 const form = ref({
   username: '',
@@ -24,7 +25,7 @@ const { setFromError, clear: clearErrors, first } = useFormErrors()
 
 function getRedirect() {
   const target = route.query.redirect
-  return typeof target === 'string' && target.startsWith('/admin') && !target.startsWith('//') ? target : '/'
+  return typeof target === 'string' && target.startsWith('/') && !target.startsWith('//') ? target : '/dashboard'
 }
 
 async function handleSubmit() {
@@ -33,7 +34,7 @@ async function handleSubmit() {
   loading.value = true
 
   try {
-    await login(form.value)
+    await auth.login(form.value)
     toast.success('Berhasil masuk')
     router.push(getRedirect())
   } catch (e) {
@@ -68,7 +69,12 @@ async function handleSubmit() {
       </div>
 
       <div class="space-y-2">
-        <Label for="password" class="text-sm font-medium">Password</Label>
+        <div class="flex items-center justify-between">
+          <Label for="password" class="text-sm font-medium">Password</Label>
+          <RouterLink :to="{ name: 'auth.forgot' }" class="text-xs text-muted-foreground hover:text-foreground">
+            Lupa password?
+          </RouterLink>
+        </div>
         <PasswordInput
           id="password"
           v-model="form.password"

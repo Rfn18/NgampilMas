@@ -37,7 +37,7 @@ class StorePeminjamanRequest extends FormRequest
             'keperluan'           => ['nullable', 'string', 'max:500'],
             'items'               => ['required', 'array', 'min:1'],
             'items.*.alat_id'     => ['required', 'distinct',
-                                    Rule::exists('alat', 'id')->where('is_active', true)->whereNull('deleted_at')],
+                                    Rule::exists('alats', 'id')->where('is_active', true)->whereNull('deleted_at')],
             'items.*.jumlah'      => ['required', 'integer', 'min:1'],
         ];
     }

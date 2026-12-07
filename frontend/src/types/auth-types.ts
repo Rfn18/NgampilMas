@@ -1,11 +1,14 @@
 export interface User {
-  id: number;
-  username: string;
-  name: string;
-  email: string;
-  email_verified_at: string | null;
-  created_at: string;
-  updated_at: string;
+  id: number
+  username: string
+  nama: string
+  email: string
+  email_verified_at: string | null
+  role: string
+  no_telp: string | null
+  alamat: string | null
+  is_active: boolean
+  last_login_at: string | null
 }
 
 export interface LoginPayload {
@@ -47,4 +50,16 @@ export interface AuthResponse {
 
 export interface MessageResponse {
   message: string;
+}
+
+export interface UpdateProfilePayload {
+  nama?: string;
+  no_telp?: string;
+  alamat?: string;
+}
+
+export interface ChangePasswordPayload {
+  current_password: string;
+  password: string;
+  password_confirmation: string;
 }

@@ -15,7 +15,7 @@ class AlatResource extends JsonResource
             'kode'                 => $this->kode,
             'nama'                 => $this->nama,
             'deskripsi'            => $this->deskripsi,
-            'foto_url'             => $this->foto ? Storage::url($this->foto) : null,
+            'foto_url'             => $this->foto ? asset('storage/' . $this->foto) : null,
             'stok_total'           => $this->stok_total,
             'stok_tersedia'        => $this->stok_tersedia,
             'kondisi'              => $this->kondisi,

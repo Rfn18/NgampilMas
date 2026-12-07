@@ -1,30 +1,29 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterView, useRoute, useRouter } from 'vue-router'
-import { LayoutDashboard, Menu, Moon, Sun, Tags, Users, Wrench } from 'lucide-vue-next'
+import { Menu, Moon, Sun } from 'lucide-vue-next'
 import { Button } from '@/components/ui/button'
-import AppSidebar, { type NavItem } from '@/components/layout/Sidebar.vue'
+import AppSidebar from '@/components/layout/Sidebar.vue'
+import { menuForRole } from '@/config/menu'
+import { storeToRefs } from 'pinia'
+import { useAuthStore } from '@/stores/auth'
+import type { Role } from '@/types'
 
 // [SESUAIKAN] nama aplikasi
-const APP_NAME = 'Inventaris Alat'
+const APP_NAME = 'NgampilMas'
 
-// [SESUAIKAN] menu & path sesuai router
-const navItems: NavItem[] = [
-  { label: 'Dashboard', to: '/', icon: LayoutDashboard },
-  { label: 'Kategori', to: '/kategori', icon: Tags },
-  { label: 'Alat', to: '/alat', icon: Wrench },
-  { label: 'User', to: '/user', icon: Users },
-]
+const auth = useAuthStore()
+const { user } = storeToRefs(auth)
 
-// [SESUAIKAN] ambil dari store/auth Anda
-const user = { name: 'Admin Utama', role: 'Administrator' }
+// Menu disaring sesuai role user yang sedang login
+const menuGroups = computed(() => menuForRole(user.value?.role as Role | undefined))
 
 const route = useRoute()
 const router = useRouter()
 
-// [SESUAIKAN] hapus sesi/token sebelum redirect
-function handleLogout() {
-  router.push('/login')
+async function onLogout() {
+  await auth.logout()
+  router.push({ name: 'auth.login' })
 }
 
 // Judul halaman diambil dari `meta: { title: '...' }` di router
@@ -51,7 +50,10 @@ function onKeydown(e: KeyboardEvent) {
   if (e.key === 'Escape') closeMobile()
 }
 
-watch(() => route.fullPath, () => (mobileOpen.value = false))
+watch(
+  () => route.fullPath,
+  () => (mobileOpen.value = false)
+)
 watch(mobileOpen, (open) => {
   document.body.style.overflow = open ? 'hidden' : ''
 })
@@ -78,7 +80,10 @@ onMounted(() => {
   } catch {
     /* abaikan */
   }
-  setTheme(stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches, false)
+  setTheme(
+    stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches,
+    false
+  )
 })
 
 onBeforeUnmount(() => {
@@ -98,7 +103,13 @@ onBeforeUnmount(() => {
 
     <!-- Sidebar desktop -->
     <aside class="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-border lg:block">
-      <AppSidebar :app-name="APP_NAME" :items="navItems" :user="user" @logout="handleLogout" />
+      <AppSidebar
+        v-if="user"
+        :app-name="APP_NAME"
+        :groups="menuGroups"
+        :user="user"
+        @logout="onLogout"
+      />  
     </aside>
 
     <!-- Kolom utama -->
@@ -123,7 +134,13 @@ onBeforeUnmount(() => {
           <nav aria-label="Breadcrumb" class="min-w-0 flex-1">
             <ol class="flex items-center gap-2 text-sm">
               <li class="hidden text-muted-foreground sm:block">{{ APP_NAME }}</li>
-              <li v-if="pageTitle" class="hidden text-muted-foreground/50 sm:block" aria-hidden="true">/</li>
+              <li
+                v-if="pageTitle"
+                class="hidden text-muted-foreground/50 sm:block"
+                aria-hidden="true"
+              >
+                /
+              </li>
               <li v-if="pageTitle" class="truncate font-medium text-foreground" aria-current="page">
                 {{ pageTitle }}
               </li>
@@ -184,12 +201,13 @@ onBeforeUnmount(() => {
           class="fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] border-r border-border shadow-xl lg:hidden"
         >
           <AppSidebar
+            v-if="user"
             :app-name="APP_NAME"
-            :items="navItems"
+            :groups="menuGroups"
             :user="user"
             show-close
-            @logout="handleLogout"
             @close="closeMobile"
+            @logout="onLogout"
           />
         </aside>
       </Transition>

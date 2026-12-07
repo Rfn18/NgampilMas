@@ -24,8 +24,8 @@ class StoreAlatRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'kategori_id'          => ['required', Rule::exists('kategori', 'id')->whereNull('deleted_at')],
-            'kode'                 => ['required', 'string', 'max:30', 'unique:alat,kode'],
+            'kategori_id'          => ['required', Rule::exists('kategoris', 'id')->whereNull('deleted_at')],
+            'kode'                 => ['required', 'string', 'max:30', 'unique:alats,kode'],
             'nama'                 => ['required', 'string', 'max:150'],
             'deskripsi'            => ['nullable', 'string'],
             'foto'                 => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],

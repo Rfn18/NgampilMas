@@ -10,7 +10,7 @@ class DetailPeminjaman extends Model
 {
     public $timestamps = false;
 
-    protected $table = 'detail_peminjaman';
+    protected $table = 'detail_peminjamans';
 
     protected $fillable = [
         'peminjaman_id',

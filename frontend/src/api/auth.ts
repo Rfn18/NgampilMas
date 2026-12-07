@@ -1,11 +1,14 @@
 import { http } from "@/lib/http";
 import type {
   AuthResponse,
+  ChangePasswordPayload,
   ForgotPasswordPayload,
   LoginPayload,
   MessageResponse,
   RegisterPayload,
   ResetPasswordPayload,
+  UpdateProfilePayload,
+  User,
   VerifyEmailPayload,
 } from "@/types/auth-types";
 
@@ -59,4 +62,23 @@ export async function verifyEmail(
     payload,
   );
   return response.data;
+}
+
+export async function updateProfile(
+  payload: UpdateProfilePayload,
+): Promise<User> {
+  const response = await http.put<{ data: User }>("/me", payload);
+  return response.data.data;
+}
+
+export async function changePassword(
+  payload: ChangePasswordPayload,
+): Promise<MessageResponse> {
+  const response = await http.put<MessageResponse>("/me/password", payload);
+  return response.data;
+}
+
+export async function getMe(): Promise<User> {
+  const response = await http.get<{ data: User }>('/user')
+  return response.data.data
 }

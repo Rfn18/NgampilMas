@@ -25,7 +25,7 @@ class UpdateKategoriRequest extends FormRequest
     {
         return [
             'nama'      => ['sometimes', 'required', 'string', 'max:100',
-                        Rule::unique('kategori', 'nama')->ignore($this->route('kategori'))],
+                        Rule::unique('kategoris', 'nama')->ignore($this->route('kategori'))],
             'deskripsi' => ['nullable', 'string', 'max:500'],
         ];
     }

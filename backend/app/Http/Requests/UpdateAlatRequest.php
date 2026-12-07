@@ -26,8 +26,8 @@ class UpdateAlatRequest extends FormRequest
         $alat = $this->route('alat');   
         
         return [
-            'kategori_id'          => ['sometimes', 'required', Rule::exists('kategori', 'id')->whereNull('deleted_at')],
-            'kode'                 => ['sometimes', 'required', 'string', 'max:30', Rule::unique('alat', 'kode')->ignore($alat)],
+            'kategori_id'          => ['sometimes', 'required', Rule::exists('kategoris', 'id')->whereNull('deleted_at')],
+            'kode'                 => ['sometimes', 'required', 'string', 'max:30', Rule::unique('alats', 'kode')->ignore($alat)],
             'nama'                 => ['sometimes', 'required', 'string', 'max:150'],
             'deskripsi'            => ['nullable', 'string'],
             'foto'                 => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],

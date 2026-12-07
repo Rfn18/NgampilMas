@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Peminjaman extends Model
 {
-    protected $table = 'peminjaman';
+    protected $table = 'peminjamans';
 
     protected $fillable = [
         'kode', 'peminjam_id', 'petugas_id',

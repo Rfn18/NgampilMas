@@ -3,7 +3,6 @@ import { TriangleAlert, CircleHelp } from 'lucide-vue-next'
 import { useConfirm } from '@/composables/useConfirm'
 import {
   AlertDialog,
-  AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
@@ -12,13 +11,17 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog'
 
+import { Button } from '@/components/ui/button'
+
 const { state, handleConfirm, handleCancel } = useConfirm()
 </script>
 
 <template>
   <AlertDialog :open="state?.isOpen ?? false" @update:open="(open) => !open && handleCancel()">
     <AlertDialogContent v-if="state" class="gap-0 overflow-hidden rounded-2xl p-0 sm:max-w-md">
-      <AlertDialogHeader class="flex-row items-start gap-4 space-y-0 px-6 pb-5 pt-6 text-left sm:text-left">
+      <AlertDialogHeader
+        class="flex-row items-start gap-4 space-y-0 px-6 pb-5 pt-6 text-left sm:text-left"
+      >
         <div
           class="flex size-10 shrink-0 items-center justify-center rounded-full border"
           :class="
@@ -45,21 +48,20 @@ const { state, handleConfirm, handleCancel } = useConfirm()
         </div>
       </AlertDialogHeader>
 
-      <AlertDialogFooter class="gap-2 border-t border-border bg-muted/40 px-6 py-4 sm:gap-2">
-        <AlertDialogCancel class="mt-0 h-10 rounded-lg" @click="handleCancel">
+      <AlertDialogFooter
+        class="mx-0 mb-0 flex-col-reverse gap-2 border-t border-border bg-muted/40 px-6 py-4 sm:flex-row sm:justify-end"
+      >
+        <AlertDialogCancel class="mt-0 h-11 w-full rounded-lg sm:h-10 sm:w-auto">
           {{ state.options.cancelText }}
         </AlertDialogCancel>
-        <AlertDialogAction
-          class="h-10 min-w-24 rounded-lg font-medium"
-          :class="
-            state.options.destructive
-              ? 'bg-destructive text-destructive-foreground hover:bg-destructive/90 focus-visible:ring-destructive'
-              : ''
-          "
+        <Button
+          type="button"
+          :variant="state.options.destructive ? 'destructive' : 'default'"
+          class="h-11 w-full rounded-lg font-medium sm:h-10 sm:w-auto sm:min-w-24"
           @click="handleConfirm"
         >
           {{ state.options.confirmText }}
-        </AlertDialogAction>
+        </Button>
       </AlertDialogFooter>
     </AlertDialogContent>
   </AlertDialog>

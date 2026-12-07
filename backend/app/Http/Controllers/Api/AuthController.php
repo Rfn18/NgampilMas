@@ -26,7 +26,7 @@ class AuthController extends Controller
         $user = DB::transaction(function () use ($request) {
             $user = User::create([
                 ...$request->safe()->only(['nama', 'username', 'email', 'password', 'no_telp', 'alamat']),
-                'role' => 'peminjam',          // dipaksa, tidak pernah dari request
+                'role' => 'peminjam',          
             ]);
 
             LogAktivitas::catat('register', 'users', $user->id, null,

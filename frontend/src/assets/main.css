@@ -1,6 +1,6 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap');
 
 @import 'tailwindcss';
 @import "tw-animate-css";
@@ -120,6 +120,43 @@
   --sidebar-ring: oklch(0.56 0.021 213.5);
 }
 
+/* ---------------------------------------------------------------------------
+   Scrollbar modern & minimalis
+   - Track transparan, thumb pil tipis yang menyatu dengan permukaan.
+   - Thumb memakai token muted-foreground sehingga otomatis menyesuaikan
+     tema terang/gelap.
+   - Berlaku untuk WebKit (Chrome/Edge/Safari) dan Firefox.
+   Pakai utilitas `scrollbar-modern` pada elemen yang overflow.
+--------------------------------------------------------------------------- */
+@utility scrollbar-modern {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklch, var(--muted-foreground) 30%, transparent) transparent;
+
+  &::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: color-mix(in oklch, var(--muted-foreground) 28%, transparent);
+    border: 2px solid transparent;
+    border-radius: 9999px;
+    background-clip: content-box;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background-color: color-mix(in oklch, var(--muted-foreground) 52%, transparent);
+  }
+
+  &::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -127,5 +164,35 @@
   body {
     @apply bg-background text-foreground;
     @apply font-sans;
+  }
+
+  /* Scrollbar halaman (window) memakai gaya yang sama, sedikit lebih lebar */
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklch, var(--muted-foreground) 28%, transparent) transparent;
+  }
+
+  html::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+
+  html::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  html::-webkit-scrollbar-thumb {
+    background-color: color-mix(in oklch, var(--muted-foreground) 28%, transparent);
+    border: 3px solid transparent;
+    border-radius: 9999px;
+    background-clip: content-box;
+  }
+
+  html::-webkit-scrollbar-thumb:hover {
+    background-color: color-mix(in oklch, var(--muted-foreground) 50%, transparent);
+  }
+
+  html::-webkit-scrollbar-corner {
+    background: transparent;
   }
 }
